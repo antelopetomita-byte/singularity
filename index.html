@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINGULARITY — 技術的特異点</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–bg: #f2f2ee;
+–ink: #0a0a14;
+–ink2: #2a2a3a;
+–ink3: #505068;
+–cyan: #007faa;
+–red: #d40035;
+–gold: #b87000;
+–purple: #5500bb;
+–card: #ffffff;
+–border: #d0d0da;
+}
+
+body {
+background: var(–bg);
+color: var(–ink);
+font-family: ‘Noto Sans JP’, sans-serif;
+min-height: 100vh;
+}
+
+.wrap {
+max-width: 860px;
+margin: 0 auto;
+padding: 40px 20px 80px;
+}
+
+/* HERO */
+.hero {
+background: var(–ink);
+color: #fff;
+border-radius: 20px;
+padding: 44px 32px 36px;
+text-align: center;
+margin-bottom: 28px;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 20% 60%, #007faa28, transparent 55%),
+radial-gradient(ellipse at 80% 40%, #d4003528, transparent 55%);
+pointer-events: none;
+}
+.hero-eyebrow {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+letter-spacing: 5px;
+color: #44ccee;
+margin-bottom: 14px;
+position: relative;
+}
+.hero-title {
+font-family: ‘Orbitron’, sans-serif;
+font-size: clamp(34px, 9vw, 78px);
+font-weight: 900;
+line-height: 1;
+color: #fff;
+position: relative;
+margin-bottom: 8px;
+}
+.hero-title em { color: #44ccee; font-style: normal; }
+.hero-sub {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+letter-spacing: 6px;
+color: #9999bb;
+position: relative;
+margin-bottom: 28px;
+}
+.hero-stats {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 28px;
+flex-wrap: wrap;
+position: relative;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 30px;
+font-weight: 900;
+color: #44ccee;
+line-height: 1;
+}
+.hero-stat-num.r { color: #ff4466; }
+.hero-stat-num.g { color: #ffcc33; }
+.hero-stat-lbl {
+font-size: 11px;
+color: #7777aa;
+margin-top: 4px;
+}
+.hdiv { width: 1px; height: 40px; background: #ffffff18; }
+
+/* SECTION TITLE */
+.sec {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 4px;
+color: var(–ink3);
+text-transform: uppercase;
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.sec::after { content: ‘’; flex: 1; height: 1px; background: var(–border); }
+
+/* TIMELINE */
+.tl { margin-bottom: 28px; }
+.tlr {
+display: grid;
+grid-template-columns: 72px 20px 1fr;
+gap: 0 10px;
+}
+.tl-y {
+text-align: right;
+padding-top: 16px;
+font-family: ‘Orbitron’, sans-serif;
+font-size: 11px;
+font-weight: 700;
+color: var(–ink3);
+line-height: 1;
+}
+.tl-y.c { color: var(–cyan); }
+.tl-y.r { color: var(–red); }
+.tl-y.g { color: var(–gold); }
+.tl-sp { display: flex; flex-direction: column; align-items: center; }
+.tl-d {
+width: 14px; height: 14px;
+border-radius: 50%;
+background: #bbbbcc;
+border: 3px solid var(–bg);
+flex-shrink: 0;
+margin-top: 14px;
+z-index: 1;
+}
+.tl-d.c { background: var(–cyan); }
+.tl-d.r { background: var(–red); }
+.tl-d.g { background: var(–gold); }
+.tl-ln { width: 2px; flex: 1; background: var(–border); margin-top: 2px; }
+.tl-cc { padding: 6px 0 20px; }
+.tl-bx {
+background: var(–card);
+border: 1px solid var(–border);
+border-left: 4px solid #bbbbcc;
+border-radius: 10px;
+padding: 12px 16px;
+}
+.tl-bx.c { border-left-color: var(–cyan); }
+.tl-bx.r { border-left-color: var(–red); }
+.tl-bx.g { border-left-color: var(–gold); }
+.tl-ttl {
+font-size: 14px;
+font-weight: 700;
+color: var(–ink);
+margin-bottom: 5px;
+}
+.tl-dsc {
+font-size: 12px;
+color: var(–ink3);
+line-height: 1.75;
+}
+
+/* STATS */
+.sg {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+margin-bottom: 28px;
+}
+.sc {
+background: var(–card);
+border: 1px solid var(–border);
+border-top: 4px solid var(–ac, var(–cyan));
+border-radius: 12px;
+padding: 18px 12px;
+text-align: center;
+}
+.sc:nth-child(1){–ac:var(–cyan);}
+.sc:nth-child(2){–ac:var(–red);}
+.sc:nth-child(3){–ac:var(–gold);}
+.sc:nth-child(4){–ac:var(–purple);}
+.sc:nth-child(5){–ac:var(–cyan);}
+.sc:nth-child(6){–ac:var(–red);}
+.sn {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 22px;
+font-weight: 900;
+color: var(–ac);
+line-height: 1;
+margin-bottom: 8px;
+}
+.sl { font-size: 11px; color: var(–ink3); line-height: 1.6; }
+
+/* CURVE */
+.cv {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 24px 20px 16px;
+margin-bottom: 28px;
+}
+.cv h3 {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 11px;
+letter-spacing: 3px;
+color: var(–ink3);
+text-align: center;
+margin-bottom: 20px;
+}
+#cvs { width: 100%; height: 180px; display: block; }
+
+/* PILLARS */
+.pg {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+margin-bottom: 28px;
+}
+.pc {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 20px 18px;
+}
+.pi { font-size: 24px; margin-bottom: 10px; display: block; }
+.pt {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 9px;
+letter-spacing: 2px;
+color: var(–cyan);
+margin-bottom: 8px;
+font-weight: 700;
+line-height: 1.4;
+}
+.pd { font-size: 12px; color: var(–ink3); line-height: 1.8; }
+
+/* WARNING */
+.wc {
+background: #fff5f7;
+border: 2px solid var(–red);
+border-radius: 16px;
+padding: 28px;
+text-align: center;
+}
+.wi { font-size: 26px; margin-bottom: 10px; }
+.wt {
+font-family: ‘Orbitron’, sans-serif;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 3px;
+color: var(–red);
+margin-bottom: 12px;
+}
+.wd {
+font-size: 13px;
+color: var(–ink2);
+line-height: 1.9;
+max-width: 520px;
+margin: 0 auto 10px;
+}
+.wq {
+font-size: 12px;
+color: var(–red);
+font-style: italic;
+line-height: 1.7;
+}
+
+.src {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 9px;
+color: var(–ink3);
+opacity: 0.45;
+text-align: center;
+margin-top: 32px;
+letter-spacing: 2px;
+}
+@media(max-width:560px){
+.sg{grid-template-columns:repeat(2,1fr);}
+.pg{grid-template-columns:1fr;}
+.hdiv{display:none;}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+
+  <div class="hero">
+    <div class="hero-eyebrow">INFOGRAPHIC — 技術的特異点</div>
+    <div class="hero-title">SINGU<em>LARITY</em></div>
+    <div class="hero-sub">THE POINT OF NO RETURN</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2045</div>
+        <div class="hero-stat-lbl">特異点 予測年</div>
+      </div>
+      <div class="hdiv"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num r">AGI</div>
+        <div class="hero-stat-lbl">汎用人工知能</div>
+      </div>
+      <div class="hdiv"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num g">∞</div>
+        <div class="hero-stat-lbl">知能爆発の先</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+
+  <div class="tl">
+    <div class="sec">タイムライン</div>
+
+```
+<div class="tlr">
+  <div class="tl-y">1950</div>
+  <div class="tl-sp"><div class="tl-d"></div><div class="tl-ln"></div></div>
+  <div class="tl-cc"><div class="tl-bx">
+    <div class="tl-ttl">チューリングテスト</div>
+    <div class="tl-dsc">アラン・チューリングが「機械は考えられるか？」と問う。AI研究の思想的出発点となった。</div>
+  </div></div>
+</div>
+
+<div class="tlr">
+  <div class="tl-y">1965</div>
+  <div class="tl-sp"><div class="tl-d"></div><div class="tl-ln"></div></div>
+  <div class="tl-cc"><div class="tl-bx">
+    <div class="tl-ttl">ムーアの法則</div>
+    <div class="tl-dsc">半導体の集積度は約2年で倍増。コンピュータ性能の指数関数的成長パターンが確立される。</div>
+  </div></div>
+</div>
+
+<div class="tlr">
+  <div class="tl-y c">2012</div>
+  <div class="tl-sp"><div class="tl-d c"></div><div class="tl-ln"></div></div>
+  <div class="tl-cc"><div class="tl-bx c">
+    <div class="tl-ttl">深層学習革命</div>
+    <div class="tl-dsc">AlexNetがImageNet精度で人間を超える。ニューラルネットの時代が幕を開けた転換点。</div>
+  </div></div>
+</div>
+
+<div class="tlr">
+  <div class="tl-y c">2022</div>
+  <div class="tl-sp"><div class="tl-d c"></div><div class="tl-ln"></div></div>
+  <div class="tl-cc"><div class="tl-bx c">
+    <div class="tl-ttl">大規模言語モデル爆発</div>
+    <div class="tl-dsc">ChatGPT登場。2ヶ月で1億ユーザー突破。AIが一般社会へ急速に浸透し始める。</div>
+  </div></div>
+</div>
+
+<div class="tlr">
+  <div class="tl-y r">2030〜</div>
+  <div class="tl-sp"><div class="tl-d r"></div><div class="tl-ln"></div></div>
+  <div class="tl-cc"><div class="tl-bx r">
+    <div class="tl-ttl">AGI 到達？</div>
+    <div class="tl-dsc">汎用人工知能が人間レベルの認知能力を達成。あらゆる知的作業が自動化される臨界点へ。</div>
+  </div></div>
+</div>
+
+<div class="tlr">
+  <div class="tl-y g">2045</div>
+  <div class="tl-sp"><div class="tl-d g"></div></div>
+  <div class="tl-cc"><div class="tl-bx g">
+    <div class="tl-ttl">⚡ 特異点 — SINGULARITY</div>
+    <div class="tl-dsc">AIが自己を再設計し知能爆発を起こす。人類の予測能力を超えた「地平線の向こう側」へ突入。</div>
+  </div></div>
+</div>
+```
+
+  </div>
+
+  <!-- STATS -->
+
+  <div class="sec">キーデータ</div>
+  <div class="sg">
+    <div class="sc"><div class="sn">10⁴²</div><div class="sl">予測AI演算能力<br>（OPS/秒）</div></div>
+    <div class="sc"><div class="sn">1,000×</div><div class="sl">人間脳を超える<br>知能倍率（推計）</div></div>
+    <div class="sc"><div class="sn">$15.7T</div><div class="sl">AI経済効果<br>2030年予測（PwC）</div></div>
+    <div class="sc"><div class="sn">47%</div><div class="sl">消滅リスクの<br>ある職種（Oxford）</div></div>
+    <div class="sc"><div class="sn">86%</div><div class="sl">AI研究者が<br>AGI実現を予測</div></div>
+    <div class="sc"><div class="sn">2yr</div><div class="sl">LLM能力が<br>倍増するサイクル</div></div>
+  </div>
+
+  <!-- CURVE -->
+
+  <div class="cv">
+    <h3>// AI能力の指数関数的成長 //</h3>
+    <canvas id="cvs" width="800" height="360"></canvas>
+  </div>
+
+  <!-- PILLARS -->
+
+  <div class="sec">特異点を加速する4つの要因</div>
+  <div class="pg">
+    <div class="pc">
+      <span class="pi">🧠</span>
+      <div class="pt">RECURSIVE SELF-IMPROVEMENT</div>
+      <div class="pd">AIが自分自身をより賢いAIへ改良し続ける正帰還ループ。知能爆発の核心メカニズム。</div>
+    </div>
+    <div class="pc">
+      <span class="pi">⚡</span>
+      <div class="pt">MOORE'S LAW × NEURAL SCALING</div>
+      <div class="pd">ハードウェアとモデル規模の二重指数関数的成長。計算コストは毎年約10分の1に低下。</div>
+    </div>
+    <div class="pc">
+      <span class="pi">🌐</span>
+      <div class="pt">GLOBAL DATA FLYWHEEL</div>
+      <div class="pd">人類が生成するデジタルデータは毎日2.5エクサバイト。AIの訓練素材は無尽蔵に増加する。</div>
+    </div>
+    <div class="pc">
+      <span class="pi">🔬</span>
+      <div class="pt">CONVERGENCE OF SCIENCES</div>
+      <div class="pd">神経科学・量子コンピュータ・バイオテクノロジーの融合がAI研究を複合的に加速させる。</div>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+
+  <div class="wc">
+    <div class="wi">⚠️</div>
+    <div class="wt">EXISTENTIAL THRESHOLD</div>
+    <div class="wd">特異点は「進歩」であると同時に「予測不能性の地平」でもある。ホーキング・マスク・アルトマンら世界の知性が揃って警鐘を鳴らしている。</div>
+    <div class="wq">「私たちは、自分たちが理解できないものを作ろうとしている」</div>
+  </div>
+
+  <div class="src">SOURCE: KURZWEIL 2005 / OXFORD MARTIN 2013 / PWC 2024 / OPENAI SCALING LAWS 2020</div>
+</div>
+
+<script>
+const canvas = document.getElementById('cvs');
+const ctx = canvas.getContext('2d');
+const DPR = window.devicePixelRatio || 2;
+const CW = canvas.offsetWidth;
+const CH = 180;
+canvas.width = CW * DPR;
+canvas.height = CH * DPR;
+canvas.style.width = CW + 'px';
+canvas.style.height = CH + 'px';
+ctx.scale(DPR, DPR);
+
+const W = CW, H = CH;
+const pL = 52, pR = 16, pT = 14, pB = 46;
+const gW = W - pL - pR, gH = H - pT - pB;
+
+const data = [
+  {label:'1950', v:0.01},
+  {label:'1970', v:0.03},
+  {label:'1990', v:0.07},
+  {label:'2010', v:0.17},
+  {label:'2022', v:0.42},
+  {label:'2030', v:0.70},
+  {label:'2045★', v:1.0},
+];
+const pts = data.map((d,i) => ({
+  x: pL + (i/(data.length-1))*gW,
+  y: pT + gH - d.v*gH,
+  label: d.label
+}));
+
+// grid
+[0, 0.25, 0.5, 0.75, 1].forEach(v => {
+  const y = pT + gH - v * gH;
+  ctx.strokeStyle = '#e8e8f0';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(pL+gW, y); ctx.stroke();
+});
+
+// y-axis labels
+ctx.fillStyle = '#888899';
+ctx.font = '10px "Share Tech Mono",monospace';
+ctx.textAlign = 'right';
+[['LOW',0],['MED',0.5],['HIGH',1]].forEach(([t,v]) => {
+  ctx.fillText(t, pL-6, pT + gH - v*gH + 4);
+});
+
+// fill
+const fg = ctx.createLinearGradient(pL, pT, pL+gW, pT);
+fg.addColorStop(0, '#007faa18');
+fg.addColorStop(0.7, '#007faa28');
+fg.addColorStop(1, '#d4003540');
+ctx.beginPath();
+ctx.moveTo(pts[0].x, pT+gH);
+ctx.lineTo(pts[0].x, pts[0].y);
+for(let i=1;i<pts.length;i++){
+  const cx=(pts[i-1].x+pts[i].x)/2;
+  ctx.bezierCurveTo(cx,pts[i-1].y,cx,pts[i].y,pts[i].x,pts[i].y);
+}
+ctx.lineTo(pts[pts.length-1].x, pT+gH);
+ctx.closePath();
+ctx.fillStyle = fg;
+ctx.fill();
+
+// line
+const lg = ctx.createLinearGradient(pL,0,pL+gW,0);
+lg.addColorStop(0,'#007faa');
+lg.addColorStop(0.6,'#5500bb');
+lg.addColorStop(1,'#d40035');
+ctx.beginPath();
+ctx.moveTo(pts[0].x,pts[0].y);
+for(let i=1;i<pts.length;i++){
+  const cx=(pts[i-1].x+pts[i].x)/2;
+  ctx.bezierCurveTo(cx,pts[i-1].y,cx,pts[i].y,pts[i].x,pts[i].y);
+}
+ctx.strokeStyle=lg; ctx.lineWidth=3; ctx.stroke();
+
+// dots + labels
+pts.forEach((p,i)=>{
+  const last = i===pts.length-1;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, last?7:5, 0, Math.PI*2);
+  ctx.fillStyle = last ? '#d40035' : '#007faa';
+  ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.fillStyle = last ? '#d40035' : '#505068';
+  ctx.font = (last?'bold ':'')+`11px "Share Tech Mono",monospace`;
+  ctx.textAlign='center';
+  ctx.fillText(p.label, p.x, pT+gH+20);
+});
+</script>
+
+</body>
+</html>
